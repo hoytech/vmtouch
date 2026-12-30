@@ -46,7 +46,11 @@ This option is the same as C<-l> except that it uses C<mlockall(2)> at the end o
 
 =item -d
 
-Daemon mode. After performing the crawl, disassociate from the terminal and run in the background as a daemon. This option can only be used with the C<-l> or C<-L> locking modes.
+Daemon mode. Run the crawl in a background daemon. This option can only be used with the C<-l> or C<-L> locking modes. By default the parent exits after starting the daemon, without waiting for the crawl to finish.
+
+=item -w
+
+Wait for the background daemon to complete its initial crawl and locking operation before the parent exits. This option must be used together with C<-d>. The parent reports the daemon's startup status; the daemon continues running after successful locking.
 
 =item -m <max file size>
 
